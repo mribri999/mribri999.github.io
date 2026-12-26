@@ -54,12 +54,14 @@
     <table>
       <tr><th>Button</th><th>Effect</th></tr>
       <tr><td>M0</td><td>Resets all spins to the z axis.</td></tr>
-      <tr><td>T1</td><td>Applies T1 relaxation for a time of T1/10.</td></tr>
-      <tr><td>T2</td><td>Applies T2 relaxation for a time of T2/10.</td></tr>
+      <tr><td>T1</td><td>Advances longitudinal recovery by 10 ms using each spin’s T1. Object-specific times override the global setting.</td></tr>
+      <tr><td>T2</td><td>Advances transverse decay by 10 ms using each spin’s T2. Object-specific times override the global setting.</td></tr>
       <tr><td>Δf(r)</td><td>Simulates spatially varying “static” off-resonance. Each press adds repeatable dephasing.</td></tr>
-      <tr><td>D</td><td>Simulates random diffusive motion. Like Δf(r), but different with each press and not refocusable.</td></tr>
+      <tr><td>D</td><td>Adds independent random phase increments (20° standard deviation per press) as a simplified diffusion-inspired dephasing demonstration. Each press differs; this button does not move spins or use their diffusivity.</td></tr>
       <tr><td>180x</td><td>Applies a 180° pulse about x. It negates all k-space, supplements theta and flips phi, as well as any phase accrued from Δf(r) or D.</td></tr>
     </table>
+
+    <p>The D button illustrates random dephasing. During sequence playback, spin diffusivity instead controls simulated motion; see <a href="sequences.html#custom-object">custom scan objects</a>.</p>
 
     <h2>Try it: a spin echo</h2>
     <ol>

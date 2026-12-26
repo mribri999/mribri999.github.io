@@ -63,10 +63,12 @@
       so the waveforms are visible.</p>
     <table>
       <tr><th>Example</th><th>Matrix</th><th>What it shows</th></tr>
-      <tr><td>B1 2×1 Encoding</td><td>2×1×1</td><td>Two spins A and B: the signal is A+B at the start of the readout and i(A−B) at the end, so both amplitudes can be recovered.</td></tr>
-      <tr><td>B2 2×2 Encoding</td><td>2×2×1</td><td>Four spins encoded as A+B+C+D, i(A−B+C−D), i(A+B−C−D) and A−B−C+D — a 2×2 Fourier transform.</td></tr>
+      <tr><td>B1 2×1 Encoding</td><td>2×1×1</td><td>Two labeled, sequence-defined spins A and B at x=0 and 100 mm. An X gradient adds 180° phase at B: the signal combinations are A+B and A−B. The spins use |Mxy|phase rendering.</td></tr>
+      <tr><td>B2 2×2 Encoding</td><td>2×2×1</td><td>Four labeled, sequence-defined spins A, B, C and D at (0,0), (100,0), (0,100) and (100,100) mm, shown with |Mxy|phase rendering. Gradient encoding gives A+B+C+D, A−B+C−D, A+B−C−D and A−B−C+D — a 2×2 Fourier transform.</td></tr>
       <tr><td>B3 5×5 Encoding</td><td>5×5×1</td><td>A real 5×5 imaging sequence, pausing at each of the 25 samples so you can see the spin configuration. A 5×5 FFT would reconstruct the image.</td></tr>
     </table>
+
+    <p>These sign combinations describe the encoding of the instantaneous spin contributions; relaxation continues throughout the sequence. The downloadable examples match the current bundled sequence files.</p>
 
     <h2>C — Excitation, RF and relaxation</h2>
     <p>Intuition for selective excitation with RF and gradients, RF phase, relaxation and refocusing.</p>

@@ -62,7 +62,7 @@
 
     <h2>Matrix size</h2>
     <p>Use the X, Y and Z steppers to add or remove spins (X × Y × Z). Sequences can set the matrix with
-      the <code>SimmrMatrixSize</code> <a href="sequences.html#directives">directive</a>.</p>
+      the <code>SimmrMatrixSize</code> <a href="sequences.html#directives">directive</a>. Each dimension is limited to 33 spins and the total to 1,089. The available maximum for each stepper depends on the other dimensions; oversized imported matrices are reduced to fit these limits.</p>
 
     <h2 id="menu">Spin options menu (•••)</h2>
     <p>The <strong>•••</strong> button at the top right of the Spins panel opens the spin options:</p>
@@ -75,9 +75,12 @@
       <tr><td>Show Trail…</td><td>Draws a trail of each magnetization arrow tip over the last 0–2&nbsp;ms (off by default).</td></tr>
       <tr><td>Fade Unexcited…&nbsp;*</td><td>Fades spins with little transverse signal (0–25%), so excited spins stand out.</td></tr>
       <tr><td>Spin Rendering…</td><td>Chooses how spins are drawn, and their size — see <a href="#shading">below</a>.</td></tr>
-      <tr><td>Add Object</td><td>Creates a new, named custom array object.</td></tr>
-      <tr><td>Select Spin</td><td>Tap a spin in a custom object to edit its position, T1, T2, diffusivity, label and label offset (Δx/Δy/Δz), static Δf and spin size, or to duplicate or delete it. Objects can also be defined in a sequence file — see <a href="sequences.html#custom-object">Custom scan object</a>.</td></tr>
+      <tr><td>New Object</td><td>Saves a named, editable copy of the current scan subject.</td></tr>
+      <tr><td>Edit Object</td><td>Available for custom subjects. Turn it on, then tap a spin to edit its position, T1, T2, diffusivity, label and label offset (Δx/Δy/Δz), static Δf and spin size, or to duplicate or delete it. Objects can also be defined in a sequence file — see <a href="sequences.html#custom-object">Custom scan object</a>.</td></tr>
     </table>
+    <p>Where pin icons are shown in the options menu, pin frequently used actions to the Spin Field bar; unpin them from the menu or the pinned action’s context menu. In the expanded Spins view, <strong>Mini Sequence</strong> toggles a compact waveform display when that option is available.</p>
+    <h3>Scan Subjects</h3>
+    <p>Open <strong>Scan Subjects</strong> to choose between <strong>Built-In</strong> and <strong>Custom</strong> subjects. Built-in choices are the adjustable <strong>Spin Matrix</strong>, <strong>Sequence-Defined</strong> (enabled after loading object definitions), <strong>Short and Long T1,T2</strong>, and the fixed <strong>T1–T2 Matrix</strong>. Custom lists saved, editable subjects. Use <strong>New Object</strong> to save an editable copy of the current subject, select it, then enable <strong>Edit Object</strong> to edit its spins.</p>
     <p class="note">* Only available in Advanced mode (toggle Advanced in Settings).</p>
     <p><strong>Vector averages:</strong> the average vector controls show the global XYZ average vector, or
       averages along X, Y or Z rows. Optionally average the transverse component only.</p>
@@ -100,6 +103,15 @@
     <figure>
       <img class="shot narrow" src="img/rendering.png" alt="Spin rendering options: Mini Magnets, Phase Gray, Gray |Mxy| and |Mxy|phase">
     </figure>
+
+    <h3>Phase–magnitude color map</h3>
+    <figure>
+      <img class="shot" src="img/magnitude-phase-color-map.png" width="2400" height="1296" style="height: auto;" loading="lazy"
+           alt="Rectangular Spintuition phase–magnitude color map. Phase runs from −π to π on the horizontal axis, and normalized transverse magnitude |Mxy|/M0 runs from 0 to 1 on the vertical axis. Hue cycles with phase; lightness increases with magnitude, from black at zero.">
+      <figcaption>The <strong>|Mxy|phase</strong> palette: hue encodes phase and lightness encodes normalized transverse magnitude. Magnitude 0 is black at every phase.</figcaption>
+    </figure>
+    <p>Spintuition uses a custom cyclic OKLCH palette based on Björn Ottosson’s OKLab color space, described in <a href="https://bottosson.github.io/posts/oklab/">A perceptual color space for image processing</a> (2020). The specific palette parameters were chosen for Spintuition.</p>
+    <p><a href="img/magnitude-phase-color-map.png" download>Download the color map (PNG)</a> · <a href="img/magnitude-phase-color-map.svg" download>SVG version</a></p>
 
     <h2>Video export</h2>
     <p><strong>Export Video</strong> records the simulation through the full waveform duration at 30&nbsp;fps,

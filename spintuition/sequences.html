@@ -117,7 +117,7 @@ seq.write('A2_x_gradient.seq');</code></pre>
     <h3>Spin matrix and playback</h3>
     <table>
       <tr><th>Directive</th><th>Value</th><th>Effect</th></tr>
-      <tr><td><code>SimmrMatrixSize &lt;x&gt; &lt;y&gt; &lt;z&gt;</code></td><td>Three integers</td><td>Spin counts along X, Y, Z (minimum 1 each).</td></tr>
+      <tr><td><code>SimmrMatrixSize &lt;x&gt; &lt;y&gt; &lt;z&gt;</code></td><td>Three integers</td><td>Spin counts along X, Y, Z: 1–33 per dimension, with at most 1,089 spins total. Oversized imported matrices are reduced to fit.</td></tr>
       <tr><td><code>SimmrObject &lt;fields&gt;</code></td><td>Comma-separated fields</td><td>Adds one spin with its own position, relaxation, label, static frequency offset and diffusivity. See <a href="#custom-object">Custom scan object</a> for the field order and defaults. Overrides <code>SimmrMatrixSize</code>.</td></tr>
       <tr><td><code>SimmrSpinInit &lt;axis&gt; [time]</code></td><td><code>x</code>, <code>y</code>, <code>z</code>, <code>random</code>; optional time (ms)</td><td>Initializes all spins at time zero, or resets them at the given time. Repeat to schedule multiple resets. <code>random</code> randomizes orientation and magnitude.</td></tr>
       <tr><td><code>SimmrPause &lt;time&gt;</code></td><td>Time ≥ 0 (ms)</td><td>Pauses playback at that time. Repeat for multiple pauses.</td></tr>
@@ -140,6 +140,7 @@ seq.write('A2_x_gradient.seq');</code></pre>
     <h3>Vector display</h3>
     <table>
       <tr><th>Directive</th><th>Value</th><th>Effect</th></tr>
+      <tr><td><code>SimmrRendering &lt;title&gt;</code></td><td><code>Plain</code>, <code>Phase Gray</code>, <code>Mini Magnets</code>, <code>Gray |M|</code>, <code>Gray |Mxy|</code>, <code>|Mxy|phase</code></td><td>Selects the spin rendering. Preserved when saving/exporting and restored on import. Titles are case-insensitive and may be enclosed in double quotes. The last valid value wins; invalid values leave the current rendering unchanged.</td></tr>
       <tr><td><code>SimmrFadeUnexcited &lt;percent&gt;</code></td><td>0–25</td><td>Fade Unexcited Spin slider.</td></tr>
       <tr><td><code>SimmrAverageXYZ &lt;on|off&gt;</code></td><td><code>on</code> / <code>off</code></td><td>Global XYZ average vector (suppressed for a single spin).</td></tr>
       <tr><td><code>SimmrAverageX &lt;on|off&gt;</code></td><td><code>on</code> / <code>off</code></td><td>Averages along X (suppressed when X count is 1).</td></tr>
@@ -200,12 +201,13 @@ seq.write('A2_x_gradient.seq');</code></pre>
 # SimmrAverageZ on
 # SimmrTrail 1.5
 # SimmrView obl
+# SimmrRendering "|Mxy|phase"
 
 [VERSION]
 major 1
 minor 5
 revision 0</code></pre>
-    <p>You can download/modify the examples <a href="downloads/spintuition-examples.tar" download>here</a>.</p>
+    <p><a href="downloads/spintuition-examples.tar" download>Download the current bundled examples</a>. Development snapshot, 26 December 2026: 26 ready-to-import <code>.seq</code> files, optional MATLAB references and version details in the archive README.</p>
 
     <h2 id="custom-object">Custom scan object</h2>
     <p>Instead of a regular X×Y×Z lattice, a sequence can define its own scan object: a set of spins,
@@ -230,13 +232,11 @@ revision 0</code></pre>
     <p>Notes:</p>
     <ul>
       <li>Any valid <code>SimmrObject</code> entry selects the <strong>Sequence-Defined</strong> scan subject,
-        overriding <code>SimmrMatrixSize</code>. It stays selected until you choose another subject, and can be
-        reselected later from Scan Subjects.</li>
+        overriding <code>SimmrMatrixSize</code>. A later file with an explicit <code>SimmrMatrixSize</code> and no valid object entries selects Spin Matrix instead. Files without either directive preserve a fixed subject; on Spin Matrix they apply the importer’s default dimensions. The last object definition can be reselected from Scan Subjects.</li>
       <li>Loading a sequence with <code>SimmrObject</code> entries switches the app to Advanced mode.</li>
       <li>Only the global XYZ average vector is available, since the spins are not on a lattice.</li>
       <li>Object definitions are kept when the sequence is saved to the library or exported to Pulseq.</li>
-      <li>Spins can also be added and edited interactively with <a href="vector-array.html#menu">Add Object
-        and Select Spin</a> in the spin options menu.</li>
+      <li>Save an editable copy of the current subject with <a href="vector-array.html#menu">New Object</a>, then enable <strong>Edit Object</strong> and tap a spin to edit it.</li>
     </ul>
 
     <h3>Example: T1 and T2 phantoms</h3>
