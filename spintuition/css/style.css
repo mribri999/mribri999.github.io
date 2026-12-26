@@ -192,3 +192,17 @@ footer {
   font-size: 1.05rem;
 }
 .app-store img { display: block; }
+
+/* Homepage website QR code */
+.site-qr {
+  margin: 3rem auto 0;
+  text-align: center;
+}
+.site-qr img {
+  display: block;
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.site-qr figcaption { margin-top: 0.75rem; }
